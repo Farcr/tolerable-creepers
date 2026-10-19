@@ -11,6 +11,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.ai.memory.NearestVisibleLivingEntities;
 import net.minecraft.world.entity.ai.sensing.Sensor;
+import net.minecraft.world.entity.player.Player;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
@@ -41,6 +42,8 @@ public class CreepieFriendSensor extends Sensor<Creepie> {
     }
 
     private boolean isFriend(Creepie creepie, LivingEntity entity) {
+        if (entity == creepie.getOwner() && entity instanceof Player)
+            return creepie.distanceToSqr(entity) < Creepie.CREEPER_DISTANCE * Creepie.CREEPER_DISTANCE;
         if (!EntitySelector.NO_CREATIVE_OR_SPECTATOR.test(entity))
             return false;
         if (!entity.getType().is(TCTags.CREEPIE_FRIENDS) || (entity instanceof Creepie otherCreepie && otherCreepie.getCreepieType() != creepie.getCreepieType()))

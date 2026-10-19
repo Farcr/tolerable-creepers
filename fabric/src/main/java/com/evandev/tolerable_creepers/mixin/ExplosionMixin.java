@@ -1,6 +1,7 @@
 package com.evandev.tolerable_creepers.mixin;
 
 import com.evandev.tolerable_creepers.common.entity.CreeperSpores;
+import com.evandev.tolerable_creepers.common.entity.Creepie;
 import com.evandev.tolerable_creepers.config.ModConfig;
 import com.evandev.tolerable_creepers.core.registry.TCEntities;
 import com.evandev.tolerable_creepers.core.registry.TCTags;
@@ -41,6 +42,9 @@ public abstract class ExplosionMixin {
             at = @At(value = "STORE", ordinal = 0)
     )
     private List<Entity> filterHitEntities(List<Entity> list) {
+        if (this.getIndirectSourceEntity() instanceof Creepie) {
+            return list;
+        }
         List<Entity> filteredList = new ArrayList<>(list);
         filteredList.removeIf(entity -> !(entity instanceof LivingEntity || entity.getType().is(TCTags.EXPLOSION_PRONE)) || entity.getType().is(TCTags.EXPLOSION_IMMUNE));
         return filteredList;

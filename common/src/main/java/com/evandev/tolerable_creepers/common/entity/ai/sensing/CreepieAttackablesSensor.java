@@ -2,6 +2,7 @@ package com.evandev.tolerable_creepers.common.entity.ai.sensing;
 
 import com.evandev.tolerable_creepers.common.entity.Creepie;
 import com.evandev.tolerable_creepers.core.registry.TCTags;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.ai.sensing.NearestVisibleLivingEntitySensor;
@@ -22,7 +23,7 @@ public class CreepieAttackablesSensor extends NearestVisibleLivingEntitySensor {
     }
 
     private boolean isTarget(Creepie creepie, LivingEntity target) {
-        if (target.getType().is(TCTags.CREEPIE_AVOID)) {
+        if (target.getType().is(TCTags.CREEPIE_AVOID) || target.getType() == EntityType.CREEPER || target == creepie.getOwner()) {
             return false;
         }
         if (creepie.getCreepieType() == Creepie.CreepieType.FRIENDLY && creepie.getOwner() != null) {

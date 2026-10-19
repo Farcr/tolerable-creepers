@@ -27,7 +27,7 @@ public class ClothConfigIntegration {
                 .build());
 
         general.addEntry(entryBuilder.startIntField(Component.translatable("config.tolerable_creepers.explosion_radius"), config.creepieExplosionRadius)
-                .setDefaultValue(2)
+                .setDefaultValue(1)
                 .setTooltip(Component.translatable("config.tolerable_creepers.explosion_radius.tooltip"))
                 .setSaveConsumer(newValue -> config.creepieExplosionRadius = newValue)
                 .build());

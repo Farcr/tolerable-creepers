@@ -8,6 +8,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
@@ -49,9 +50,14 @@ public class MischiefArrow extends AbstractArrow {
     protected void onHit(@NotNull HitResult hitResult) {
         super.onHit(hitResult);
 
-        if (hitResult.getType() != HitResult.Type.MISS) {
+        if (!this.level().isClientSide() && hitResult.getType() != HitResult.Type.MISS) {
             Vec3 pos = hitResult.getLocation();
-            this.level().addFreshEntity(new CreeperSpores(this.level(), pos.x(), pos.y() + 0.01, pos.z(), 1));
+            if (hitResult instanceof BlockHitResult blockHitResult) {
+                pos = pos.add(Vec3.atLowerCornerOf(blockHitResult.getDirection().getNormal()).scale(0.01));
+            } else {
+                pos = pos.add(0.0, 0.01, 0.0);
+            }
+            this.level().addFreshEntity(new CreeperSpores(this.level(), pos.x(), pos.y(), pos.z(), 1));
             this.discard();
         }
     }

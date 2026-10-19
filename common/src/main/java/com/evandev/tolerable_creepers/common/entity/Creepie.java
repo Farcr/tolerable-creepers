@@ -138,6 +138,10 @@ public class Creepie extends Creeper {
         return Creeper.createAttributes().add(Attributes.MAX_HEALTH, 6.0).add(Attributes.MOVEMENT_SPEED, 0.345);
     }
 
+    @Override
+    protected void registerGoals() {
+    }
+
     /**
      * Ticks it takes {@link #currentFuse} to reach this before {@link #explodeCustom()} fires.
      */
@@ -495,6 +499,11 @@ public class Creepie extends Creeper {
             }
         }
         return bl;
+    }
+
+    @Override
+    public boolean removeWhenFarAway(double distanceToClosestPlayer) {
+        return this.getCreepieType() != CreepieType.FRIENDLY && super.removeWhenFarAway(distanceToClosestPlayer);
     }
 
     @Override

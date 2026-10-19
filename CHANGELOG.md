@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.3.0] - 2026-10-19
+
+### Fixed
+
+- Fixed Mischief Arrows turning into normal arrows when fired from a dispenser.
+- Fixed Mischief Arrows getting stuck inside blocks when hitting the bottom, north or west face.
+- Fixed Mischief Arrows sometimes disappearing without spawning spores.
+- Fixed Creepies attacking Creepers.
+- Fixed Creepies attacking their owner.
+- Fixed Creepies spawned by players despawning.
+- Fixed Creepies from players and ownerless spores not using their Friendly and Enraged variants.
+- Fixed Creepie explosions not damaging Armor Stands, Boats, Minecarts and other non-living entities.
+- Fixed config screen resetting default Creepie Explosion Radius to 2 instead of 1.
+
 ## [2.2.4] - 2026-07-13
 
 ### Changed

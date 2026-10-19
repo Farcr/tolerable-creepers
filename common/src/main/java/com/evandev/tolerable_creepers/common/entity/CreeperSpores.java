@@ -242,7 +242,6 @@ public class CreeperSpores extends ThrowableProjectile {
 
     protected void initializeCreepie(Creepie creepie) {
         creepie.getBrain().setMemory(MemoryModuleType.ATTACK_TARGET, this.target);
-        creepie.setType(Creepie.CreepieType.NORMAL);
     }
 
     protected void spawnParticleSphere(Vec3 pos, int amount, float cloudSize) {

@@ -171,7 +171,8 @@ public class TolerableCreepersNeoForge {
         var explosion = event.getExplosion();
         var entityList = event.getAffectedEntities();
 
-        entityList.removeIf(entity -> !(entity instanceof LivingEntity || entity.getType().is(TCTags.EXPLOSION_PRONE)) || entity.getType().is(TCTags.EXPLOSION_IMMUNE));
+        if (!(explosion.getIndirectSourceEntity() instanceof Creepie))
+            entityList.removeIf(entity -> !(entity instanceof LivingEntity || entity.getType().is(TCTags.EXPLOSION_PRONE)) || entity.getType().is(TCTags.EXPLOSION_IMMUNE));
 
         if (explosion.getIndirectSourceEntity() instanceof Creeper creeper) {
             EntityType<?> type = creeper.getType();
