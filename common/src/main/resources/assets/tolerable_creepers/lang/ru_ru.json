@@ -1,0 +1,21 @@
+{
+  "block.tolerable_creepers.spore_barrel": "Бочка со спорами",
+  "entity.tolerable_creepers.creeper_spores": "Споры крипера",
+  "entity.tolerable_creepers.creepie": "Крипи",
+  "entity.tolerable_creepers.spore_barrel": "Бочка со спорами",
+  "item.tolerable_creepers.creepie_spawn_egg": "Яйцо призыва крипи",
+  "item.tolerable_creepers.creeper_spores": "Споры крипера",
+  "item.tolerable_creepers.mischief_arrow": "Злобная стрела",
+  "item.tolerable_creepers.spore_bomb": "Споровая бомба",
+
+  "config.tolerable_creepers.title": "Настройки Tolerable Creepers",
+  "config.tolerable_creepers.category.general": "Общие настройки",
+  "config.tolerable_creepers.prevent_block_damage": "Отключить разрушение блоков криперами",
+  "config.tolerable_creepers.prevent_block_damage.tooltip": "Если включено, криперы и крипи не будут разрушать блоки при взрыве.",
+  "config.tolerable_creepers.explosion_radius": "Радиус взрыва крипи",
+  "config.tolerable_creepers.explosion_radius.tooltip": "Определяет размер взрыва и силу урона Криппи. (По умолчанию: 1)",
+  "config.tolerable_creepers.spore_day_base": "Дневные споры (Базовые)",
+  "config.tolerable_creepers.spore_day_random": "Дневные споры (Случайные дополнительные)",
+  "config.tolerable_creepers.spore_night_base": "Ночные споры (Базовые)",
+  "config.tolerable_creepers.spore_night_random": "Ночные споры (Случайные дополнительные)"
+}
